@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WeChatHalfScreen">
+
+        <!-- LSPosed / Xposed Metadata -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/xposed_description" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
+
+        <!-- Main Management UI -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.WeChatHalfScreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Transparent Quick-Launch Trampoline Activity (Notification / Shortcut / Tile / External Intent) -->
+        <activity
+            android:name=".ui.QuickLaunchActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.WeChatHalfScreen.Translucent">
+            <intent-filter>
+                <action android:name="com.custom.wechathalfscreen.ACTION_QUICK_HALF_CHAT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Receiver for Sniffer logs, discovered wxids & SystemUI split-tap coordinates -->
+        <receiver
+            android:name=".receiver.SniffLogReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.custom.wechathalfscreen.SNIFF_CAPTURED" />
+                <action android:name="com.custom.wechathalfscreen.WXID_DISCOVERED" />
+                <action android:name="com.custom.wechathalfscreen.NOTIF_TOUCH_POINT" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

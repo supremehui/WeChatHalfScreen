@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WeChatHalfScreen</string>
+    <string name="xposed_description">提取微信原生半屏悬浮聊天对话框，支持在微信内任意页面及第三方 App 之上独立呼出、回复并无缝关闭。</string>
+</resources>

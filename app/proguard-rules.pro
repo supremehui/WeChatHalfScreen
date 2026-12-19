@@ -1,0 +1,2 @@
+-keep class com.custom.wechathalfscreen.xposed.** { *; }
+-keep class com.custom.wechathalfscreen.common.ModuleStatus { *; }
